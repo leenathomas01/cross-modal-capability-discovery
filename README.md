@@ -41,6 +41,7 @@ The ballroom is the first unseen sentence; the grammar is the object of study.
 | [architecture/discovery-loop.md](architecture/discovery-loop.md) | External discovery, artifact contract and evidence boundaries |
 | [experiments/000-ballroom/protocol.md](experiments/000-ballroom/protocol.md) | Discovery, blind test and scoring design |
 | [experiments/000-ballroom/datasets.md](experiments/000-ballroom/datasets.md) | Existing-data candidates, pairing and qualification gates |
+| [experiments/000a-alien-ballroom/](experiments/000a-alien-ballroom/README.md) | Synthetic Alien Ballroom: unfamiliar composable conventions, harness, non-LLM DEV baselines |
 | [comparative/reduction-and-transfer.md](comparative/reduction-and-transfer.md) | Independent models, invariants, minimality and transplantation |
 | [architecture/training-bridge.md](architecture/training-bridge.md) | Candidate internalization, controls and feature promotion |
 | [research/adjacent-work.md](research/adjacent-work.md) | Established foundations and research boundary |

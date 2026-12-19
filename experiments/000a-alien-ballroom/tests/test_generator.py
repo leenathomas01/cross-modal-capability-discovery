@@ -1,0 +1,77 @@
+"""Generator and harness invariants. Run: python -m pytest tests -q"""
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from alienballroom import artifact as A  # noqa: E402
+from alienballroom import conventions as C  # noqa: E402
+from alienballroom import harness as H  # noqa: E402
+from alienballroom import world as W  # noqa: E402
+
+SPLIT = W.build_split("dev")
+
+
+def test_cad_codec_roundtrip_all_conventions():
+    sc = SPLIT["discovery"][0]["bundles"][0]["scene"]
+    for conv in SPLIT["conventions"]["discovery"] + SPLIT["conventions"]["combo"]:
+        dec = C.decode_cad(C.encode_cad(sc, conv, 7), conv)
+        assert np.allclose(dec["floor"], sc["floor"], atol=1e-4)
+        assert np.allclose(dec["pillars"], sc["pillars"], atol=1e-4)
+        assert abs(dec["height"] - sc["height"]) < 1e-4
+
+
+def test_oracle_reproduces_truth_modulo_quantisation():
+    """Also verifies the gauge claim: the oracle works in the alien frame
+    with a mirrored frame absorbed into the image orientation."""
+    for ci, conv in enumerate(SPLIT["conventions"]["discovery"]):
+        o = A.oracle_artifact(conv)
+        for it in SPLIT["room_queries"][ci]["t1"][:4]:
+            obs, sid = W.render_alien(it["scene"], it["view"], conv)
+            po, ps = o.forward(C.encode_cad(it["scene"], conv, it["decoy"]), C.encode_pose(it["view"]["pose"], conv), it["view"]["mount_h"])
+            step = C.variant(conv, "depth_enc")["step"]
+            assert np.nanmax(np.abs(po - obs)) <= step * 0.5 + 1e-6
+            assert np.array_equal(ps, sid)
+
+
+def test_t5_alternatives_render_identically():
+    for q in SPLIT["room_queries"]:
+        conv = SPLIT["conventions"]["discovery"][q["conv"]]
+        for it in q["t5"]:
+            for v in it["views"]:
+                r1, s1, *_ = W.render_canonical(it["scene"], v, conv)
+                r2, s2, *_ = W.render_canonical(it["alt_scene"], v, conv)
+                assert np.array_equal(r1, r2) and np.array_equal(s1, s2)
+
+
+def test_discovery_bundles_pass_identifiability_gate():
+    for d in SPLIT["discovery"]:
+        for b in d["bundles"]:
+            assert all(b["evidence"].values())
+
+
+def test_combos_are_unseen_recombinations():
+    disc = SPLIT["conventions"]["discovery"]
+    seen = {(f, c[f]) for c in disc for f in C.FAMILIES}
+    for c in SPLIT["conventions"]["combo"]:
+        assert all((f, c[f]) in seen for f in C.FAMILIES)
+        assert all(sum(c[f] != d[f] for f in C.FAMILIES) >= 4 for d in disc)
+
+
+def test_shuffled_control_breaks_pairing():
+    conv = SPLIT["conventions"]["discovery"][0]
+    bs = SPLIT["discovery"][0]["bundles"]
+    paired = H.alien_bundle(bs[0], conv)
+    shuf = H.alien_bundle(bs[0], conv, obs_from=bs[1])
+    assert paired["cad"] == shuf["cad"]
+    assert not np.allclose(paired["views"][0]["obs"], shuf["views"][0]["obs"])
+
+
+def test_final_split_requires_private_seed():
+    try:
+        W.build_split("final")
+    except ValueError:
+        return
+    raise AssertionError("final split built without a seed")

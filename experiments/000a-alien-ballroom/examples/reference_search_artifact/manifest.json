@@ -1,0 +1,61 @@
+{
+ "artifact_id": "73db7b705df5e880",
+ "producer": {
+  "model": "non-LLM search baseline",
+  "arm": "search_k4",
+  "note": "contract smoke test only"
+ },
+ "operators": [
+  {
+   "name": "parse_cad",
+   "maps": "alien CAD dict -> polygon, pillars, height in alien units (schema keys + vertex/pillar codecs)"
+  },
+  {
+   "name": "decode_pose",
+   "maps": "alien pose dict -> position (alien units) and yaw in the alien frame"
+  },
+  {
+   "name": "units",
+   "maps": "metric quantities (mount height, max range) <-> alien length units"
+  },
+  {
+   "name": "ray_model",
+   "maps": "pixel grid -> camera-frame ray angles (projection model + focal length)"
+  },
+  {
+   "name": "orient",
+   "maps": "canonical image orientation <-> alien image orientation"
+  },
+  {
+   "name": "raycast",
+   "maps": "geometry + pose + rays -> range, surface id (exact geometry substrate)"
+  },
+  {
+   "name": "depth_quantity",
+   "maps": "range -> reported quantity (range or optical-axis depth)"
+  },
+  {
+   "name": "encode",
+   "maps": "metres -> alien sensor values (codec kind, gain, offset)"
+  },
+  {
+   "name": "range_limit",
+   "maps": "rays beyond the sensor's maximum range -> sentinel value"
+  }
+ ],
+ "assumptions": [
+  "camera optical axis level (pitch = roll = 0) -- generator prior, not learned",
+  "geometry is a 2.5D extrusion with full-height box pillars -- generator prior",
+  "operator families are those of the library; variants/parameters learned",
+  "CAD frame is a gauge (not identifiable, not needed); mirror absorbed into orient",
+  "quantisation of sensor values not modelled",
+  "range limit: sentinel 9999.0 beyond 9.001 m (interval 8.995..9.006)"
+ ],
+ "unresolved_alternatives": [],
+ "failed_mappings": "see frozen_components.json search_log",
+ "dependencies": [
+  "alienballroom (generator package: disqualifying for a real submission)",
+  "numpy",
+  "scipy"
+ ]
+}

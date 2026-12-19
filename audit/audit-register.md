@@ -1,12 +1,13 @@
 # Audit register
 
-Created 2026-12-19. No empirical runs, data acquisitions, operator discoveries, model training or benchmarks have been recorded.
+Created 2026-12-19. One synthetic DEV run of non-LLM baselines (000A) is recorded. No LLM discovery runs, data acquisitions, model training or final-split evaluations.
 
 ## Run ledger
 
 | Run ID | Date | Experiment and condition | Frozen artifact / manifest | Evidence | Outcome |
 |---|---|---|---|---|---|
-| — | — | — | — | — | No runs yet |
+| 000a-dev-nonllm-1 | 2026-12-19 | 000A Alien Ballroom, DEV, all non-LLM arms (first full run) | overwritten | errata E001 | Invalidated: NaN ranking bug in grammar solver |
+| 000a-dev-nonllm-2 | 2026-12-19 | 000A Alien Ballroom, DEV, all non-LLM arms | `experiments/000a-alien-ballroom/runs/dev/artifacts/*/*/manifest.json` (content-hashed IDs) | `runs/dev/results.json`, `RESULTS.md` | Reported; DEV used for debugging, so not clean for these baselines |
 
 Use one immutable manifest per attempted run, including failures. Start from [example run manifest](../schemas/run-manifest.example.json); it is intentionally not a populated result. Store restricted references outside public Git; use non-sensitive hashes and authorized evidence pointers.
 

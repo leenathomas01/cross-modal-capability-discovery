@@ -14,3 +14,7 @@ All substantive claims are hypotheses; no runs have occurred. Status vocabulary:
 | C08 | System distinguishes unidentifiable targets | Ambiguity suite with coverage/calibration and independent target constraints | Confident fabricated unique answer or excessive abstention | proposed |
 
 Dependencies: C07 is evaluated separately and should be motivated by C01–C06 as applicable, not inferred from them. C05/C06 concern a bounded domain, not mathematical universality. Evidence may be negative. Use [audit register](audit-register.md) and [errata](errata.md) for reports and corrections.
+
+## Evidence notes (status unchanged)
+
+- 2026-12-19, 000A DEV, non-LLM baselines only (`experiments/000a-alien-ballroom/RESULTS.md`). The harness can measure C01 (paired vs shuffled at matched budget), C02 (unseen rooms and unseen convention combinations, kept separate), C03 (manifest-only execution, operator ablation) and C08 (verified indistinguishable T5 alternatives). A search baseline that is *given* the hypothesis space shows large pairing and compositional effects. That is evidence the environment is well-posed, not evidence of discovery, so no claim changes status.
