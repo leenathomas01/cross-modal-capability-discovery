@@ -1,0 +1,10 @@
+# Keep local assets and credentials out of public commits.
+.env
+.env.*
+data/
+datasets/
+runs/
+artifacts/
+private/
+__pycache__/
+.venv/

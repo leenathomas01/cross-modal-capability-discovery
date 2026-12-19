@@ -1,0 +1,34 @@
+# Audit register
+
+Created 2026-12-19. No empirical runs, data acquisitions, operator discoveries, model training or benchmarks have been recorded.
+
+## Run ledger
+
+| Run ID | Date | Experiment and condition | Frozen artifact / manifest | Evidence | Outcome |
+|---|---|---|---|---|---|
+| — | — | — | — | — | No runs yet |
+
+Use one immutable manifest per attempted run, including failures. Start from [example run manifest](../schemas/run-manifest.example.json); it is intentionally not a populated result. Store restricted references outside public Git; use non-sensitive hashes and authorized evidence pointers.
+
+## Pre-run audit
+
+- [ ] Data rights, scene identity, calibration, target independence reviewed.
+- [ ] Physical vs synthetic/derived assets labeled.
+- [ ] Discovery/dev/final split grouped by phenomenon and frozen; duplicate and pretraining contamination risks documented.
+- [ ] Task definitions, margins, metrics, masks and sample-size plan frozen.
+- [ ] Model versions, context, adapters, prompts, seed policy, tools, compute and access limits logged.
+- [ ] Classical/reference, no-example and shuffled-pair controls specified.
+- [ ] Blind evaluator isolated from all discovery agents; no answer leakage.
+- [ ] Independent model runs isolated from each other.
+- [ ] Budget stop, failures, missing data and abstentions scored/reported.
+
+## Post-run audit
+
+- [ ] Verify hashes and match submitted artifact to run.
+- [ ] Test actual removal/substitution and resource accounting.
+- [ ] Confirm no post-test manual fixes or repeated final-set optimization.
+- [ ] Inspect score distributions, outliers, calibration and independent-site uncertainty.
+- [ ] Record negative and null cases, not only successes.
+- [ ] Separate what the model added from what the conventional tool already provided.
+- [ ] Update each supported/refuted/inconclusive claim with evidence link and scope.
+- [ ] Review rights before sharing outputs; never publish raw restricted assets.

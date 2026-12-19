@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.1",
+  "example_only": true,
+  "run_id": null,
+  "experiment": "000-ballroom",
+  "condition": null,
+  "created_at": null,
+  "phase": null,
+  "model": {
+    "provider": null,
+    "identifier": null,
+    "version": null,
+    "seed": null,
+    "parameters_frozen": true
+  },
+  "data": {
+    "manifest_hash": null,
+    "discovery_ids": [],
+    "development_ids": [],
+    "test_split_hash": null,
+    "pairing_status": null
+  },
+  "runtime": {
+    "prompt_hash": null,
+    "tool_versions": {},
+    "adapter_hash": null,
+    "allowed_access": [],
+    "dependency_lock_hash": null,
+    "budget": {
+      "wall_seconds": null,
+      "tokens": null,
+      "tool_calls": null
+    },
+    "actual": {
+      "wall_seconds": null,
+      "tokens": null,
+      "tool_calls": null,
+      "tool_runtime_seconds": null
+    }
+  },
+  "submission": {
+    "artifact_hash": null,
+    "artifact_bytes": null,
+    "observable_records": [],
+    "external_dependencies": [],
+    "frozen_at": null
+  },
+  "evaluation": {
+    "protocol_commit": null,
+    "evaluator_hash": null,
+    "primary_metric": null,
+    "precommitted_margin": null,
+    "metrics": null,
+    "coverage": null,
+    "per_scene_evidence_ref": null
+  },
+  "audit": {
+    "leakage_check": null,
+    "rights_check": null,
+    "failures": [],
+    "notes": [],
+    "status": "not_run"
+  }
+}
