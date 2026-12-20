@@ -75,3 +75,23 @@ def test_final_split_requires_private_seed():
     except ValueError:
         return
     raise AssertionError("final split built without a seed")
+
+
+def test_frozen_packets_reproduce_and_hide_condition():
+    import json
+    from export_packet import make_packet
+    key = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "blind", "packet_key.json")))
+    for pid, c in list(key.items())[:6]:
+        pk, body, h = make_packet(SPLIT, c["group"], c["k"], c["shuffled"])
+        assert h == c["packet_sha256"] and pid == "P" + h[:10]
+        for leak in ("shuffled", "disc", "combo", "ballroom", "family", "m_per_unit", "scene"):
+            assert leak not in body
+
+
+def test_t5_blanket_answers_score_zero():
+    from alienballroom import harness as HH
+    q = SPLIT["room_queries"][0]
+    conv = SPLIT["conventions"]["discovery"][0]
+    for lab in ("unknown", "free"):
+        rows = HH.eval_t5(HH.ConstantT5(lab), q["t5"], conv)
+        assert all(r["t5"]["primary"] == 0.0 for r in rows)

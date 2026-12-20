@@ -1,4 +1,6 @@
-# Artifact contract
+# Artifact contract (organizer notes)
+
+> **The standardized contract for participants is [SUBMISSION_CONTRACT.md](SUBMISSION_CONTRACT.md) (000A-sub-1.0, frozen 2026-12-20)**, with [blind/manifest.schema.json](blind/manifest.schema.json) and [blind/check_submission.py](blind/check_submission.py). Where this page differs, the submission contract wins. This page keeps the original 2026-12-19 draft, preserved as history, and the organizer-side notes on the reference implementation and the transplant protocol.
 
 A submission is a directory, frozen before evaluation (its SHA-256 is recorded):
 

@@ -21,15 +21,27 @@ def mean(xs):
 L = [f"# DEV summary (auto-generated)\n\nSplit `dev`, discovery seed {r['discovery_seed']}, query seed {r['dev_query_seed']}, "
      f"search budget {r['budget_ray_tests']:.0e} ray tests per fit, wall {r['wall_s']} s.\n"]
 
-cols = ["t1_small", "t1_ballroom", "t2_small", "t2_ballroom", "t3_small", "t3_ballroom", "t5",
-        "t5_justified_unknown_recall", "t5_overclaim_rate"]
+cols = ["t1_small", "t1_ballroom", "t2_small", "t2_ballroom", "t3_small", "t3_ballroom",
+        "t3_small_oracle_rel", "t3_ballroom_oracle_rel"]
+t5cols = ["t5", "t5_ambiguity_coverage", "t5_identifiable_accuracy", "t5_unnecessary_abstention",
+          "t5_decided_precision", "t5_hidden_object_called_free", "t5_legacy_v1_primary"]
 arms = [a for a in next(iter(r["room"].values())) if a != "convention"]
 L.append("## Unseen rooms, discovery conventions (mean over 4 conventions)\n")
 L.append("| arm | " + " | ".join(cols) + " |")
 L.append("|---" * (len(cols) + 1) + "|")
 for a in arms:
+    if a.endswith("_T5"):
+        continue
     vals = [mean([r["room"][g][a]["summary"].get(c) for g in r["room"]]) for c in cols]
     L.append(f"| {a} | " + " | ".join(f(v) for v in vals) + " |")
+
+L.append("\n## T5 v1.1 (mean over 4 conventions): primary = harmonic mean(ambiguity coverage, identifiable accuracy)\n")
+L.append("| arm | " + " | ".join(c.replace("t5_", "") for c in t5cols) + " |")
+L.append("|---" * (len(t5cols) + 1) + "|")
+for a in arms:
+    vals = [mean([r["room"][g][a]["summary"].get(c) for g in r["room"]]) for c in t5cols]
+    if vals[0] is not None:
+        L.append(f"| {a} | " + " | ".join(f(v) for v in vals) + " |")
 
 L.append("\n## Per convention, T1 (small / ballroom)\n")
 L.append("| arm | " + " | ".join(r["room"]) + " |")
@@ -40,7 +52,7 @@ for a in arms:
     L.append(f"| {a} | " + " | ".join(f"{f(r['room'][g][a]['summary']['t1_small'])} / {f(r['room'][g][a]['summary']['t1_ballroom'])}" for g in r["room"]) + " |")
 
 if r.get("combo"):
-    ccols = ["t1_small", "t1_ballroom", "t2_small", "t3_small"]
+    ccols = None
     carms = [a for a in next(iter(r["combo"].values())) if a != "convention"]
     L.append("\n## Unseen combinations of conventions (one calibration view)\n")
     L.append("| arm | " + " | ".join(f"{g} T1 small/ball" for g in r["combo"]) + " | mean T3 small |")
@@ -48,7 +60,8 @@ if r.get("combo"):
     for a in carms:
         cells = [f"{f(r['combo'][g][a]['summary']['t1_small'])} / {f(r['combo'][g][a]['summary']['t1_ballroom'])}" for g in r["combo"]]
         t3 = mean([r["combo"][g][a]["summary"]["t3_small"] for g in r["combo"]])
-        L.append(f"| {a} | " + " | ".join(cells) + f" | {f(t3)} |")
+        t3o = mean([r["combo"][g][a]["summary"].get("t3_small_oracle_rel") for g in r["combo"]])
+        L.append(f"| {a} | " + " | ".join(cells) + f" | {f(t3)} (oracle-rel {f(t3o)}) |")
 
 L.append("\n## Ablation: search_k4 with one operator replaced by its naive default (T1 small / ballroom)\n")
 ops = list(next(iter(r["ablation"].values())))

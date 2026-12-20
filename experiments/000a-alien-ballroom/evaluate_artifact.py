@@ -29,14 +29,35 @@ from alienballroom import world as W  # noqa: E402
 
 
 def dir_hash(d):
+    """Identical to blind/check_submission.py::dir_hash (participant side)."""
     h = hashlib.sha256()
-    for root, _, files in sorted(os.walk(d)):
+    for root, dirs, files in os.walk(d):
+        dirs[:] = sorted(x for x in dirs if x != "__pycache__")
         for fn in sorted(files):
+            if fn.endswith(".pyc") or fn == "check_report.json":
+                continue
             p = os.path.join(root, fn)
-            h.update(os.path.relpath(p, d).encode())
+            h.update(os.path.relpath(p, d).replace(os.sep, "/").encode())
             with open(p, "rb") as f:
                 h.update(f.read())
     return h.hexdigest()
+
+
+def verify_freeze(allow_unfrozen):
+    fz = os.path.join(HERE, "FREEZE.json")
+    if not os.path.exists(fz):
+        return {"frozen": False, "note": "no FREEZE.json"}
+    freeze = json.load(open(fz))
+    bad = []
+    for rel, want in freeze["frozen_files_sha256"].items():
+        p = os.path.join(HERE, rel)
+        got = hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.exists(p) else None
+        if got != want:
+            bad.append(rel)
+    if bad and not allow_unfrozen:
+        sys.exit(f"frozen sources changed since freeze: {bad} (use --allow-unfrozen to override; recorded)")
+    return {"frozen": not bad, "versions": [freeze["generator_version"], freeze["eval_version"], freeze["submission_version"]],
+            "changed_files": bad}
 
 
 class Wrapped:
@@ -77,11 +98,28 @@ def load_final_seed():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--artifact", required=True)
-    ap.add_argument("--group", required=True)
+    ap.add_argument("--group", default=None, help="disc0..3 / combo0..2 (ad hoc runs)")
+    ap.add_argument("--packet-id", default=None, help="opaque id from the blind bundle (resolved via blind/packet_key.json)")
+    ap.add_argument("--allow-unfrozen", action="store_true")
     ap.add_argument("--split", default="dev", choices=["dev", "final"])
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    freeze = verify_freeze(a.allow_unfrozen)
+    cond = None
+    if a.packet_id:
+        key = json.load(open(os.path.join(HERE, "blind", "packet_key.json")))
+        cond = key[a.packet_id]
+        a.group = cond["group"]
+        if a.split == "dev":
+            from export_packet import make_packet
+            _, _, h = make_packet(W.build_split("dev"), cond["group"], cond["k"], cond["shuffled"])
+            if h != cond["packet_sha256"]:
+                sys.exit("generator no longer reproduces the frozen packet")
+    if a.group is None:
+        sys.exit("give --packet-id or --group")
     man = json.load(open(os.path.join(a.artifact, "manifest.json")))
+    frozen_hash = dir_hash(a.artifact)
+    sys.path.insert(0, os.path.abspath(a.artifact))
     spec = importlib.util.spec_from_file_location("submitted_artifact", os.path.join(a.artifact, "artifact.py"))
     mod = importlib.util.module_from_spec(spec)
     before = set(sys.modules)
@@ -100,10 +138,12 @@ def main():
     if "t5" in q:
         rows["t5"] = H.eval_t5(art, q["t5"], conv)
     from run_dev import summarize
-    res = {"artifact_dir_sha256": dir_hash(a.artifact), "manifest": man, "group": a.group, "split": a.split,
+    res = {"artifact_dir_sha256": frozen_hash, "manifest": man, "group": a.group, "split": a.split,
+           "packet_id": a.packet_id, "condition": cond, "freeze": freeze,
            "imported_modules": deps, "calls": art.calls, "eval_wall_s": round(time.time() - t0, 2),
            "summary": summarize(rows), "rows": rows}
-    out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.artifact)), f"eval_{a.group}_{a.split}.json")
+    tag = a.packet_id or a.group
+    out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.artifact)), f"eval_{tag}_{a.split}.json")
     with open(out, "w") as f:
         json.dump(H.jsonable(res), f, indent=1)
     print(json.dumps(H.jsonable(res["summary"]), indent=1))

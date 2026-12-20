@@ -1,6 +1,6 @@
 # Experiment 000A: The Alien Ballroom
 
-**Status (2026-12-19):** synthetic environment, evaluation harness and all non-LLM arms built and run on the public DEV split. No LLM arm has been run yet. The final split hasn't been generated, and its seed doesn't exist yet.
+**Status (2026-12-20):** frozen for the independent model arms (`FREEZE.json`). Synthetic environment, evaluation harness and all non-LLM arms built and run on the public DEV split. No LLM arm has been run yet. The final seed hasn't been generated: it will be arranged independently after submissions are frozen.
 
 The geometry is familiar; the conventions are alien. Every link between CAD, pose and sensor goes through unfamiliar but internally consistent transformations drawn from 11 composable families. Projection-geometry knowledge alone can't solve the tasks. A system has to identify the mapping from paired examples. The reconstruction score is evidence. The translation mechanism is the research object.
 
@@ -10,7 +10,10 @@ Start here:
 |---|---|
 | [PROTOCOL.md](PROTOCOL.md) | tasks T1–T5, arms, frozen metrics, isolation, decision rules |
 | [GENERATION.md](GENERATION.md) | every generator assumption, transformation families, gauge equivalences, identifiability gate, T5 construction, seeds |
-| [ARTIFACT_CONTRACT.md](ARTIFACT_CONTRACT.md) | what a submitted translation artifact must expose and record |
+| [SUBMISSION_CONTRACT.md](SUBMISSION_CONTRACT.md) | **standardized participant contract** (000A-sub-1.0) + [blind/](blind/) schema and self-check |
+| [ARTIFACT_CONTRACT.md](ARTIFACT_CONTRACT.md) | organizer notes, original draft, transplant protocol |
+| [FREEZE.json](FREEZE.json) | frozen versions, source-file hashes, bundle-manifest hash |
+| [blind/packet_key.json](blind/packet_key.json) | evaluator-side map from opaque packet id to condition |
 | [RESULTS.md](RESULTS.md) | DEV findings and the negative-results register |
 | `runs/dev/summary.md` | auto-generated tables |
 | `runs/dev/results.json` | every per-item score |
@@ -29,7 +32,8 @@ alienballroom/
   scoring.py      blind evaluator (truth-side only)
 run_dev.py            run every non-LLM arm on DEV
 summarize_results.py  results.json -> summary.md
-export_packet.py      agent-visible packet for an LLM arm (examples + query inputs only)
+export_packet.py      agent-visible packet builder (examples + query inputs only)
+export_blind_bundle.py  freeze + write the blind participant bundle outside the repo
 evaluate_artifact.py  blind evaluation of a submitted artifact (dev or final)
 make_final_seed.py    create the private final seed + public commitment (run offline)
 tests/                generator invariants (codec round-trips, oracle = truth, T5 renders identical, ...)
@@ -45,10 +49,10 @@ python run_dev.py            # ~6 min on 2 CPU cores
 python summarize_results.py
 ```
 
-## Running an LLM arm
+## Running an independent model arm
 
-1. `python export_packet.py --group disc0 --k 2 --out /somewhere/packet` (add `--shuffled` for the control).
-2. Give the agent **only** the packet directory. This repository contains the generator and the full answer space.
-3. The agent writes an artifact directory per ARTIFACT_CONTRACT.md. Freeze it.
-4. `python evaluate_artifact.py --artifact /somewhere/artifact --group disc0` in a process the agent can't reach.
-5. For final numbers, someone other than the discovering agent runs `make_final_seed.py` offline, commits only `FINAL_SEED_COMMITMENT.txt`, and runs `--split final` once per frozen artifact.
+1. Take one packet from the frozen blind bundle. Its id is opaque, and its condition lives only in `blind/packet_key.json`.
+2. Start a fresh session **with no web access and no access to this repository**. The repo is public and contains the full answer space. Give it the packet directory, `SUBMISSION_CONTRACT.md`, `manifest.schema.json` and `check_submission.py`. Nothing else.
+3. The session submits a directory per the contract and runs `check_submission.py`. The printed SHA-256 is the frozen submission.
+4. In a process the session can't reach: `python evaluate_artifact.py --artifact <dir> --packet-id <id>`. This refuses to run if the frozen sources changed, or if the generator no longer reproduces the packet.
+5. Final numbers: after submissions are frozen, the final seed is arranged independently (`make_final_seed.py`, offline), and `--split final` runs once per frozen artifact.

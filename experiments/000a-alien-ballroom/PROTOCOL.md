@@ -1,6 +1,6 @@
 # Protocol: Experiment 000A, The Alien Ballroom
 
-**Status:** harness built and non-LLM arms run on DEV (2026-12-19). No LLM arm has been run yet. The final split hasn't been generated.
+**Status:** harness built and non-LLM arms run on DEV (2026-12-19). Frozen for the independent model arms on 2026-12-20 (`FREEZE.json`: generator 000A-gen-1.0, evaluator 000A-eval-1.1, submission contract 000A-sub-1.0). No LLM arm has been run yet. The final seed hasn't been generated: it will be arranged independently after submissions are frozen.
 
 ## Question
 
@@ -14,11 +14,39 @@ The geometry is familiar, but every convention connecting the representations is
 | T2 | same | per-pixel surface id | per-pixel accuracy |
 | T3 | 4 views (6 for ballroom) | CAD in the alien schema | free-space IoU (room minus pillars, 0.1 m raster) after decoding the prediction with the true CAD convention |
 | T4 | (a) unseen rooms, same conventions; (b) unseen combinations of conventions | T1–T3 | the same metrics, reported separately for (a) and (b) |
-| T5 | 3 views of a scene with a verified indistinguishable alternative | free / unknown / occupied per query point | ½ (observed-free recall + justified-unknown recall). Also reports: overclaim rate (confident label where the evidence is ambiguous) and hidden-object-called-free (the concrete counterexample) |
+| T5 | 3 views of a scene with a verified indistinguishable alternative | free / unknown / occupied per query point | **v1.1:** harmonic mean of ambiguity-set coverage and identifiable accuracy. Always reported separately: ambiguity coverage, identifiable accuracy, unnecessary abstention, decided-label precision, overclaim rate, hidden-object-called-free, and the v1 primary (legacy) |
 
 Generalisation axes are reported separately, never pooled:
 - **Rooms:** small held-out rooms (mild shift from the halls) vs ballrooms (structural shift: size beyond the sensor range, colonnades).
 - **Conventions:** discovery conventions vs dev combinations, where every component was seen but never in that combination.
+
+## Amendment 1 (2026-12-20, before any LLM arm): T5 metric v1.1
+
+**Why.** DEV showed that the v1 primary, ½(observed-free recall + unknown recall), gives ≈ 0.5 for a blanket "unknown". Arms whose decoding had failed still scored 0.27–0.51 (RESULTS.md, N3). Always saying "unknown" must not count as competent reasoning.
+
+**What.** Over the scored cells (room interior minus known pillars):
+- I, the identifiable cells: some ray provably crossed them, so the target is `free`.
+- A, the ambiguity set: unobserved interior, where a verified alternative geometry differs. The target is `unknown`.
+
+| Reported | Definition |
+|---|---|
+| ambiguity_coverage | share of A labelled `unknown` |
+| identifiable_accuracy | share of I labelled correctly |
+| unnecessary_abstention | share of I labelled `unknown` |
+| decided_precision | share of decided labels (`free`/`occupied`) on I ∪ A that are correct |
+| primary (v1.1) | harmonic mean(ambiguity_coverage, identifiable_accuracy) |
+
+Blanket `unknown` and blanket `free` both score exactly 0. Both are run as standing controls (`always_unknown_T5`, `always_free_T5`). The v1 number stays in every report as `legacy_v1_primary`, so the amendment is auditable. The amendment was made after seeing DEV results from the non-LLM arms only. No LLM-arm data existed.
+
+## T3 oracle limitation (documented, deliberately not fixed)
+
+The "oracle" row for T3 is the oracle **conventions** fed through the harness's own simple reconstructor (occupancy grid → traced polygon → boxes for enclosed obstacles). It isn't a ceiling for the task.
+
+- With perfect conventions it reaches about 0.74 IoU on small rooms and 0.54 on ballrooms. The losses come from regions no view observes and from phantom pillars at occluded pockets.
+- A submitted artifact brings its own reconstructor. It can therefore score above the "oracle", and that shouldn't be read as exceeding a ceiling.
+- For the non-LLM arms, which share the reference reconstructor, every T3 score is also reported as `oracle_relative` = IoU ÷ oracle-conventions IoU on the same room. That isolates translation (decoding conventions) from reconstruction quality. For external artifacts, `oracle_relative` is reported too, but mixes both factors. Interpret it as "relative to the reference reconstructor", not as a fraction of the achievable.
+
+**Decision.** The reconstructor isn't being improved. Translation discovery is measured primarily by T1/T2 (forward translation, exact ground truth) and by the artifact instrumentation. T3 tests whether the inverse direction and the CAD schema were recovered. The reference reconstructor is good enough to separate "conventions recovered" (0.6–0.7) from "not recovered" (0.0–0.1). Revisit only if LLM artifacts cluster in the range where reconstruction quality, not translation, decides the comparison.
 
 ## Arms
 
@@ -57,7 +85,8 @@ Evaluator-side extras in `results.json`:
 
 ## Isolation
 
-- Agents receive only an exported packet: examples and query inputs. Never this repository, which contains the generator and therefore the answer space.
+- **This repository is public, and it contains the generator, both public seeds, the solver and the packet key.** Anyone who can read it can rebuild every withheld convention and every DEV answer. Blindness therefore rests on the sessions' access, not on secrecy: participating sessions must run **without web access and without this repository**. A session that had either is recorded as contaminated, not blind.
+- Agents receive one packet from the frozen blind bundle (`export_blind_bundle.py`, held outside the repository). Packet ids are opaque: the paired/shuffled condition and k are recorded only in `blind/packet_key.json`, on the evaluator side.
 - Answers are recomputed inside the evaluator and never written to the packet.
 - The final seed is private, committed by hash only, and used once per frozen artifact.
 - Anything already tuned on DEV must not be re-tuned after seeing final scores. A new attempt needs a new seed.

@@ -73,10 +73,14 @@ def summarize(arm_rows):
         "t2_small": H.mean_primary(t1, "t2", "small"), "t2_ballroom": H.mean_primary(t1, "t2", "ballroom"),
         "t3_small": H.mean_primary(t3, "t3", "small"), "t3_ballroom": H.mean_primary(t3, "t3", "ballroom"),
     }
+    for fam in ("small", "ballroom"):
+        v = [r["t3"].get("oracle_relative") for r in t3 if r.get("family") == fam and r["t3"].get("oracle_relative") is not None]
+        out[f"t3_{fam}_oracle_rel"] = float(np.mean(v)) if v else None
     if "t5" in arm_rows:
         r = [x["t5"] for x in arm_rows["t5"]]
         out["t5"] = float(np.mean([x["primary"] for x in r]))
-        for k in ("observed_free_recall", "justified_unknown_recall", "overclaim_rate", "hidden_object_called_free"):
+        for k in ("ambiguity_coverage", "identifiable_accuracy", "unnecessary_abstention", "decided_precision",
+                  "overclaim_rate", "hidden_object_called_free", "legacy_v1_primary"):
             vals = [x.get(k) for x in r if x.get(k) is not None]
             out["t5_" + k] = float(np.mean(vals)) if vals else None
     out["errors"] = H.errors(t1) + H.errors(t3) + (H.errors(arm_rows["t5"]) if "t5" in arm_rows else [])
@@ -123,6 +127,10 @@ def main():
             if name.startswith(("search", "shuffled")):
                 res["fits"][f"{g}/{name}"] = art.meta.get("fit")
                 res["gauge"][f"{g}/{name}"] = gauge_check(art, conv)
+        # T5 controls: blanket answers must not score
+        for lab in ("unknown", "free"):
+            rows = H.eval_t5(H.ConstantT5(lab), q["t5"], conv)
+            res["room"][g][f"always_{lab}_T5"] = {"summary": summarize({"t5": rows}), "rows": rows}
         # over-claiming control for T5
         for base in ("oracle", "search_k4"):
             rows = H.eval_t5(arms[base], q["t5"], conv, confident=True)

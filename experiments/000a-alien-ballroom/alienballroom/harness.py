@@ -62,6 +62,25 @@ def eval_t1(art, items, conv):
     return rows
 
 
+_ORACLE_T3 = {}
+
+
+def oracle_t3_iou(it, conv):
+    """T3 reference: the oracle's IoU on this item, i.e. what the harness's
+    own reconstructor achieves with perfectly known conventions. It is the
+    ceiling of the *reference reconstructor*, not of the task (see
+    PROTOCOL.md, T3 oracle limitation)."""
+    from .artifact import oracle_artifact
+    key = id(it)
+    if key not in _ORACLE_T3:
+        try:
+            cad = oracle_artifact(conv).reverse(alien_views(it["scene"], it["views"], conv))
+            _ORACLE_T3[key] = SC.score_t3(cad, it["scene"], conv)["primary"]
+        except Exception:
+            _ORACLE_T3[key] = None
+    return _ORACLE_T3[key]
+
+
 def eval_t3(art, items, conv):
     rows = []
     for it in items:
@@ -70,6 +89,9 @@ def eval_t3(art, items, conv):
             r = SC.score_t3(cad, it["scene"], conv)
         except Exception as e:
             r = {"primary": 0.0, "error": _err(e)}
+        o = oracle_t3_iou(it, conv)
+        r["oracle_reconstructor_iou"] = o
+        r["oracle_relative"] = (r["primary"] / o) if o else None
         rows.append({"family": it["scene"]["family"], "t3": r})
     return rows
 
@@ -92,6 +114,16 @@ def eval_t5(art, items, conv, confident=False):
 def mean_primary(rows, task, family=None):
     v = [r[task]["primary"] for r in rows if family is None or r.get("family") == family]
     return float(np.mean(v)) if v else None
+
+
+class ConstantT5:
+    """T5 controls: label every query point the same way."""
+
+    def __init__(self, label):
+        self.label = label
+
+    def ambiguity(self, views, pts, confident=False):
+        return np.full(len(pts), self.label, dtype=object)
 
 
 def errors(rows):
