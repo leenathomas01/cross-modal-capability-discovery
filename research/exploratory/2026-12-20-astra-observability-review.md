@@ -77,6 +77,7 @@ All vendor-reported. The system card states its results are lower bounds, since 
 - **Spatial and geometric reasoning.** Implied by "3D-to-2D technical drawings, circuit layout, simulation-driven design refinement". No benchmark found.
 - **Re-examining video segments at higher frame rates.** Described as a capability, no accuracy figures. It's also a tool.
 - **Audio-video synchronization / cross-modal timing.** Not mentioned anywhere I could find.
+  > **Correction (2026-12-20, review 2 §9):** the line above is wrong. The release announcement does describe audiovisual temporal correspondence. It includes a tennis-rally example (3D ball path reconstructed from racket-hit sounds and video) and names LVBench without a score. These are illustrative examples, not quantitative accuracy evidence. The original line is kept.
 - Audio/video understanding is described as still **"rolling out"**, so availability may vary by account.
 
 ### 2.4 Safety findings, read as design constraints
