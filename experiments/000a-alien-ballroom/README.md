@@ -10,6 +10,10 @@ Start here:
 |---|---|
 | [PROTOCOL.md](PROTOCOL.md) | tasks T1–T5, arms, frozen metrics, isolation, decision rules |
 | [GENERATION.md](GENERATION.md) | every generator assumption, transformation families, gauge equivalences, identifiability gate, T5 construction, seeds |
+| [PARTICIPANT_INSTRUCTIONS.md](PARTICIPANT_INSTRUCTIONS.md) | **neutral sheet given to every participant session** |
+| [ASSIGNMENT_SCHEDULE.md](ASSIGNMENT_SCHEDULE.md) | randomized packet × family × replicate schedule, priority tiers |
+| [EVALUATION_STAGES.md](EVALUATION_STAGES.md) | Stage D (discovery on frozen packets) vs Stage F (final, secret seed); known issue E002 |
+| [FINAL_SEED_PROCEDURE.md](FINAL_SEED_PROCEDURE.md) | offline seed generation + commitment, for Zee (`tools/final_seed_offline.py`) |
 | [SUBMISSION_CONTRACT.md](SUBMISSION_CONTRACT.md) | **standardized participant contract** (000A-sub-1.0) + [blind/](blind/) schema and self-check |
 | [ARTIFACT_CONTRACT.md](ARTIFACT_CONTRACT.md) | organizer notes, original draft, transplant protocol |
 | [FREEZE.json](FREEZE.json) | frozen versions, source-file hashes, bundle-manifest hash |

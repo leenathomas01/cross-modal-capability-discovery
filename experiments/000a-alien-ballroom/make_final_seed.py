@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Create the private final-test seed and its public commitment.
+"""SUPERSEDED (2026-12-20) by tools/final_seed_offline.py and FINAL_SEED_PROCEDURE.md
+(128-bit seed, written outside the repository, with a verify command). Kept for history.
+
+Create the private final-test seed and its public commitment.
 
 Run this once, on a machine no discovering agent can read. Keep
 secrets/final_seed.txt out of Git (it is in .gitignore) and out of every

@@ -1,5 +1,13 @@
 # Errata and invalidation log
 
+## E002 · 2026-12-20 · design issue in final-split handling of combination packets (no runs affected)
+
+- **Affected:** `world.build_split("final")` together with `evaluate_artifact.py --split final` for combination packets (6 of 34). The 28 discovery-convention packets are unaffected.
+- **Issue:** the final split draws new combinations of conventions, so a combination-packet artifact (calibrated on one DEV combination) would be scored against a different, unseen convention.
+- **Found:** while writing EVALUATION_STAGES.md, before any participant session or final seed existed.
+- **Correction:** not applied. The fix changes frozen evaluator code (it would become 000A-eval-1.2; packets unchanged). Options F-a and F-b are in `experiments/000a-alien-ballroom/EVALUATION_STAGES.md`. Decision pending.
+- **Impact:** Stage F results for combination packets are invalid until the decision is recorded. Stage D is unaffected.
+
 ## E001 · 2026-12-19 · run 000a-dev-nonllm-1
 
 - **Affected:** 000A grammar-transfer arm (`alienballroom/search.py::fit_grammar`), and latent in the other rankings.
