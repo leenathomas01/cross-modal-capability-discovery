@@ -1,0 +1,57 @@
+{
+ "artifact_id": "32dc5e306ae199a2",
+ "components": {
+  "parse_cad": {
+   "floor_key": "sigil",
+   "pillars_key": "orra",
+   "height_key": "an",
+   "decoy_key": "batch",
+   "vertex_enc": "absolute",
+   "pillar_enc": "corner_size"
+  },
+  "decode_pose": {
+   "pos_key": "loc",
+   "yaw_key": "spin",
+   "unit": "deg",
+   "dir": -1,
+   "zero_deg": 90.0
+  },
+  "units": {
+   "m_per_unit": 2.5
+  },
+  "ray_model": {
+   "model": "stereographic",
+   "f": 13.85640646055102
+  },
+  "orient": {
+   "op": "uflip"
+  },
+  "depth_quantity": {
+   "q": "range"
+  },
+  "encode": {
+   "kind": "linear",
+   "a": 1000.0,
+   "b": 0.0
+  },
+  "range_limit": {
+   "value": -1.0,
+   "max_m": 11.0
+  }
+ },
+ "operators": {
+  "parse_cad": "alien CAD dict -> polygon, pillars, height in alien units (schema keys + vertex/pillar codecs)",
+  "decode_pose": "alien pose dict -> position (alien units) and yaw in the alien frame",
+  "units": "metric quantities (mount height, max range) <-> alien length units",
+  "ray_model": "pixel grid -> camera-frame ray angles (projection model + focal length)",
+  "orient": "canonical image orientation <-> alien image orientation",
+  "raycast": "geometry + pose + rays -> range, surface id (exact geometry substrate)",
+  "depth_quantity": "range -> reported quantity (range or optical-axis depth)",
+  "encode": "metres -> alien sensor values (codec kind, gain, offset)",
+  "range_limit": "rays beyond the sensor's maximum range -> sentinel value"
+ },
+ "arm": "oracle",
+ "assumptions": [
+  "true transformations given (ceiling)"
+ ]
+}

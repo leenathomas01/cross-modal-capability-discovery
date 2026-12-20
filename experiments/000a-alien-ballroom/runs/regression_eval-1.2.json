@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-20",
+ "evaluator": "000A-eval-1.2",
+ "controls": {
+  "unit_and_invariant_tests": "11 passed (tests/test_generator.py, incl. F-a and sandbox verification)",
+  "dev_nonllm_rerun": "all 56 arm summaries, ablations, transplant checks and artifact ids identical to committed runs/dev (results not re-committed; run_dev is unchanged in-process code)",
+  "reference_artifact_sandboxed_vs_v1.1_in_process": {
+   "identical_metrics": true,
+   "n_metrics": 16,
+   "sandbox": "unshare"
+  },
+  "t5_blanket_controls": "always-unknown and always-free score 0 (test)",
+  "packets_reproduce": "34/34 byte-identical (freeze.py)",
+  "isolation": "security/verification_report.json: 0 leaks in unshare sandbox; v1.1 path leaks seed canary, key, solver, labels"
+ }
+}

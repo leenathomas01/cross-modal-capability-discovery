@@ -1,0 +1,51 @@
+{
+ "artifact_id": "bc0e48b12aac45bf",
+ "components": {
+  "parse_cad": {
+   "vertex_enc": "absolute",
+   "pillar_enc": "corners"
+  },
+  "decode_pose": {
+   "unit": "rad",
+   "dir": 1,
+   "zero_deg": 0.0
+  },
+  "units": {
+   "m_per_unit": 1.0
+  },
+  "ray_model": {
+   "model": "pinhole",
+   "f": 22.850368107873834
+  },
+  "orient": {
+   "op": "id"
+  },
+  "depth_quantity": {
+   "q": "range"
+  },
+  "encode": {
+   "kind": "linear",
+   "a": 1.0,
+   "b": 0.0
+  },
+  "range_limit": {
+   "value": null,
+   "max_m": null
+  }
+ },
+ "operators": {
+  "parse_cad": "alien CAD dict -> polygon, pillars, height in alien units (schema keys + vertex/pillar codecs)",
+  "decode_pose": "alien pose dict -> position (alien units) and yaw in the alien frame",
+  "units": "metric quantities (mount height, max range) <-> alien length units",
+  "ray_model": "pixel grid -> camera-frame ray angles (projection model + focal length)",
+  "orient": "canonical image orientation <-> alien image orientation",
+  "raycast": "geometry + pose + rays -> range, surface id (exact geometry substrate)",
+  "depth_quantity": "range -> reported quantity (range or optical-axis depth)",
+  "encode": "metres -> alien sensor values (codec kind, gain, offset)",
+  "range_limit": "rays beyond the sensor's maximum range -> sentinel value"
+ },
+ "arm": "naive",
+ "assumptions": [
+  "all conventions canonical (metres, radians CCW, pinhole 70deg, range in metres, no sentinel)"
+ ]
+}

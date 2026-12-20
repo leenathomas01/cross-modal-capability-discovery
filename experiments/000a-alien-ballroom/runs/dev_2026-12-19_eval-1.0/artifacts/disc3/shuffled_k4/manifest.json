@@ -1,0 +1,1714 @@
+{
+ "artifact_id": "381c1252e7d16197",
+ "components": {
+  "parse_cad": {
+   "floor_key": "sigil",
+   "pillars_key": "orra",
+   "height_key": "batch",
+   "decoy_key": "an",
+   "vertex_enc": "delta",
+   "pillar_enc": "corner_size"
+  },
+  "decode_pose": {
+   "pos_key": "loc",
+   "yaw_key": "spin",
+   "unit": "deg",
+   "dir": 1,
+   "zero_deg": 90.0
+  },
+  "units": {
+   "m_per_unit": 0.007212208677491052
+  },
+  "ray_model": {
+   "model": "stereographic",
+   "f": 22.167668773689574,
+   "fov_deg": 79.37520204835243
+  },
+  "orient": {
+   "op": "uflip"
+  },
+  "depth_quantity": {
+   "q": "range"
+  },
+  "encode": {
+   "kind": "log",
+   "a": 0.5678101337337756,
+   "b": 18.935179983608258
+  },
+  "range_limit": {
+   "value": null,
+   "max_m": null,
+   "max_m_interval": [
+    0.0,
+    null
+   ]
+  }
+ },
+ "operators": {
+  "parse_cad": "alien CAD dict -> polygon, pillars, height in alien units (schema keys + vertex/pillar codecs)",
+  "decode_pose": "alien pose dict -> position (alien units) and yaw in the alien frame",
+  "units": "metric quantities (mount height, max range) <-> alien length units",
+  "ray_model": "pixel grid -> camera-frame ray angles (projection model + focal length)",
+  "orient": "canonical image orientation <-> alien image orientation",
+  "raycast": "geometry + pose + rays -> range, surface id (exact geometry substrate)",
+  "depth_quantity": "range -> reported quantity (range or optical-axis depth)",
+  "encode": "metres -> alien sensor values (codec kind, gain, offset)",
+  "range_limit": "rays beyond the sensor's maximum range -> sentinel value"
+ },
+ "fit": {
+  "norm_rms_all_views": 0.9580262550645539,
+  "n_views": 12,
+  "n_bundles": 4,
+  "budget_limit_ray_tests": 400000000.0,
+  "budget_used_ray_tests": 179853696,
+  "budget_exhausted": false,
+  "wall_s": 13.6
+ },
+ "unresolved_alternatives": [
+  {
+   "norm_rms": 0.9659726029629466,
+   "vertex_enc": "delta",
+   "pillar_enc": "corner_size",
+   "height_key": "an",
+   "yaw": [
+    "deg",
+    1,
+    90.0
+   ],
+   "model": "pinhole",
+   "fov": 74.7673567533493,
+   "orient": "uflip",
+   "m_per_unit": 0.003393651302003354,
+   "q_kind_a_b": [
+    "range",
+    "log",
+    0.4947457631944747,
+    19.08081575508625
+   ]
+  },
+  {
+   "norm_rms": 0.9662439117191958,
+   "vertex_enc": "delta",
+   "pillar_enc": "corner_size",
+   "height_key": "an",
+   "yaw": [
+    "deg",
+    1,
+    90.0
+   ],
+   "model": "stereographic",
+   "fov": 73.1624713242054,
+   "orient": "uflip",
+   "m_per_unit": 0.007152825326422201,
+   "q_kind_a_b": [
+    "range",
+    "log",
+    0.4936890550985276,
+    18.71144193243534
+   ]
+  },
+  {
+   "norm_rms": 0.9663283482849065,
+   "vertex_enc": "delta",
+   "pillar_enc": "corner_size",
+   "height_key": "an",
+   "yaw": [
+    "deg",
+    1,
+    90.0
+   ],
+   "model": "equidistant",
+   "fov": 72.97391599416733,
+   "orient": "uflip",
+   "m_per_unit": 0.0037830608711476765,
+   "q_kind_a_b": [
+    "range",
+    "log",
+    0.4934333322167541,
+    19.025620370406426
+   ]
+  },
+  {
+   "norm_rms": 0.9663283482849065,
+   "vertex_enc": "delta",
+   "pillar_enc": "corner_size",
+   "height_key": "batch",
+   "yaw": [
+    "deg",
+    1,
+    90.0
+   ],
+   "model": "equidistant",
+   "fov": 72.97391599416733,
+   "orient": "uflip",
+   "m_per_unit": 0.0037830608711476765,
+   "q_kind_a_b": [
+    "range",
+    "log",
+    0.4934333322167541,
+    19.025620370406426
+   ]
+  }
+ ],
+ "assumptions": [
+  "camera optical axis level (pitch = roll = 0) -- generator prior, not learned",
+  "geometry is a 2.5D extrusion with full-height box pillars -- generator prior",
+  "operator families are those of the library; variants/parameters learned",
+  "CAD frame is a gauge (not identifiable, not needed); mirror absorbed into orient",
+  "quantisation of sensor values not modelled",
+  "range limit: no separable sentinel observed; no range limit modelled"
+ ],
+ "identifiability_flags": {
+  "vertex_enc_tie": false,
+  "height_key_choices": 2,
+  "views_with_pillars_in_cad": 12,
+  "sentinel_observed": false
+ },
+ "dependencies": {
+  "library": "alienballroom.conventions (operator library = privileged hypothesis space)",
+  "substrate": "alienballroom.geometry.raycast",
+  "numpy": "2.5.3"
+ },
+ "search_log": {
+  "stage0_parse": [
+   {
+    "vertex_enc": "delta",
+    "axis_aligned_edge_frac": 1.0
+   },
+   {
+    "vertex_enc": "polar",
+    "axis_aligned_edge_frac": 0.8083333333333333
+   },
+   {
+    "vertex_enc": "absolute",
+    "axis_aligned_edge_frac": 0.0
+   }
+  ],
+  "stage1_scanline": [
+   {
+    "spearman": 0.748699575233638,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7456961744598387,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.745010096990121,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7417753102448587,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 80.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7410551791311725,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 80.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7402374040570753,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 80.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7333819931750284,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 60.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7301370687472253,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 60.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7300030159856615,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 60.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7239317892308463,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     -1,
+     180.0
+    ],
+    "model": "pinhole",
+    "fov": 60.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7201789770673409,
+    "vertex_enc": "delta",
+    "pillar_enc": "center_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "equidistant",
+    "fov": 50.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.719779072734758,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "equidistant",
+    "fov": 50.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7192904055512748,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "stereographic",
+    "fov": 90.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.718629820941817,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "stereographic",
+    "fov": 50.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7185393509079211,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 90.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7184362443767163,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 90.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7184081185851855,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "pinhole",
+    "fov": 50.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7182854270523079,
+    "vertex_enc": "delta",
+    "pillar_enc": "center_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "stereographic",
+    "fov": 50.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7179116508409997,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "equidistant",
+    "fov": 90.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.717393032659578,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "stereographic",
+    "fov": 80.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7166330750911977,
+    "vertex_enc": "delta",
+    "pillar_enc": "center_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "pinhole",
+    "fov": 50.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7165359476260388,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "pinhole",
+    "fov": 80.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.716050152247225,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     -1,
+     180.0
+    ],
+    "model": "stereographic",
+    "fov": 60.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7156218485311587,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     -1,
+     180.0
+    ],
+    "model": "equidistant",
+    "fov": 60.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7151398359010486,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "equidistant",
+    "fov": 80.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7145192897505428,
+    "vertex_enc": "delta",
+    "pillar_enc": "center_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "equidistant",
+    "fov": 60.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7142931946608737,
+    "vertex_enc": "delta",
+    "pillar_enc": "center_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "stereographic",
+    "fov": 60.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7137554514996843,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 90.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7137210439120562,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "pinhole",
+    "fov": 90.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7124978886672114,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "turn",
+     -1,
+     270.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7107961145041507,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "turn",
+     -1,
+     270.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7103221870644504,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "turn",
+     -1,
+     270.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7100133263304672,
+    "vertex_enc": "delta",
+    "pillar_enc": "center_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "pinhole",
+    "fov": 60.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7096293692229446,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     -1,
+     180.0
+    ],
+    "model": "pinhole",
+    "fov": 60.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7090182026880395,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7082752943404342,
+    "vertex_enc": "delta",
+    "pillar_enc": "corners",
+    "yaw": [
+     "turn",
+     -1,
+     270.0
+    ],
+    "model": "stereographic",
+    "fov": 60.0,
+    "uflip": 1,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7081764544556323,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "equidistant",
+    "fov": 100.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7080564476603163,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "stereographic",
+    "fov": 100.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7077879780811464,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "uflip": 0,
+    "q": "z"
+   },
+   {
+    "spearman": 0.7073642171845561,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "yaw": [
+     "rad",
+     1,
+     0.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "uflip": 0,
+    "q": "z"
+   }
+  ],
+  "stage2_full": [
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.004000000000000002,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572425017,
+     21.133977769970727
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.005509914268709503,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424998,
+     20.847867100137954
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.00758978881213214,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572425041,
+     20.561756430305188
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.010454771418114642,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572425003,
+     20.275645760472408
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.014401223553191532,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424974,
+     19.989535090639613
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.019837376785651336,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424957,
+     19.703424420806837
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.027325561351256716,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424984,
+     19.41731375097406
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.03764037509744654,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424978,
+     19.131203081141287
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.05184880995724961,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424953,
+     18.84509241130851
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.07142062444976421,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424932,
+     18.55898174147572
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.09838037943397457,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424951,
+     18.272871071642946
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.13551686410107772,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572425002,
+     17.98676040181018
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.004000000000000002,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572425017,
+     21.133977769970727
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.005509914268709503,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572424998,
+     20.847867100137954
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.00758978881213214,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572425041,
+     20.561756430305188
+    ]
+   },
+   {
+    "norm_rms": 0.8280855847150616,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.010454771418114642,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8933847572425003,
+     20.275645760472408
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.00758978881213214,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821657,
+     20.558148871522395
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.010454771418114642,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821629,
+     20.27220324503403
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.014401223553191532,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821613,
+     19.986257618545658
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.019837376785651336,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821619,
+     19.70031199205731
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.05184880995724961,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821724,
+     18.84247511259223
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.07142062444976421,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821648,
+     18.556529486103855
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.09838037943397457,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.892869406982167,
+     18.270583859615492
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.13551686410107772,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821608,
+     17.984638233127107
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.00758978881213214,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821657,
+     20.558148871522395
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692006,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.010454771418114642,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821629,
+     20.27220324503403
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692009,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.004000000000000002,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821634,
+     21.130040124499114
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692009,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.005509914268709503,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821667,
+     20.84409449801077
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692009,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.027325561351256716,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.892869406982166,
+     19.41436636556894
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692009,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.03764037509744654,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821664,
+     19.128420739080585
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692009,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.004000000000000002,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821634,
+     21.130040124499114
+    ]
+   },
+   {
+    "norm_rms": 0.8284028068692009,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.005509914268709503,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8928694069821667,
+     20.84409449801077
+    ]
+   },
+   {
+    "norm_rms": 0.8290325511215266,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.004000000000000002,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8921258310668149,
+     21.12166588263994
+    ]
+   },
+   {
+    "norm_rms": 0.8290325511215266,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.005509914268709503,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8921258310668161,
+     20.83595838983528
+    ]
+   },
+   {
+    "norm_rms": 0.8290325511215266,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.00758978881213214,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8921258310668124,
+     20.55025089703063
+    ]
+   },
+   {
+    "norm_rms": 0.8290325511215266,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.010454771418114642,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8921258310668156,
+     20.264543404225975
+    ]
+   },
+   {
+    "norm_rms": 0.8290325511215266,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.014401223553191532,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8921258310668182,
+     19.978835911421328
+    ]
+   },
+   {
+    "norm_rms": 0.8290325511215266,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.019837376785651336,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8921258310668205,
+     19.693128418616674
+    ]
+   },
+   {
+    "norm_rms": 0.8290325511215266,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.027325561351256716,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8921258310668144,
+     19.40742092581202
+    ]
+   },
+   {
+    "norm_rms": 0.8290325511215266,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 70.0,
+    "orient": "uflip",
+    "m_per_unit": 0.03764037509744654,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.8921258310668086,
+     19.121713433007365
+    ]
+   }
+  ],
+  "stage3_refine": [
+   {
+    "norm_rms": 0.9663283482849065,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 72.97391599416733,
+    "orient": "uflip",
+    "m_per_unit": 0.0037830608711476765,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.4934333322167541,
+     19.025620370406426
+    ]
+   },
+   {
+    "norm_rms": 0.9663283482849065,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "equidistant",
+    "fov": 72.97391599416733,
+    "orient": "uflip",
+    "m_per_unit": 0.0037830608711476765,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.4934333322167541,
+     19.025620370406426
+    ]
+   },
+   {
+    "norm_rms": 0.9662439117191958,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 73.1624713242054,
+    "orient": "uflip",
+    "m_per_unit": 0.007152825326422201,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.4936890550985276,
+     18.71144193243534
+    ]
+   },
+   {
+    "norm_rms": 0.9580262550645539,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "batch",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "stereographic",
+    "fov": 79.37520204835243,
+    "orient": "uflip",
+    "m_per_unit": 0.007212208677491052,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.5678101337337756,
+     18.935179983608258
+    ]
+   },
+   {
+    "norm_rms": 0.9659726029629466,
+    "vertex_enc": "delta",
+    "pillar_enc": "corner_size",
+    "height_key": "an",
+    "yaw": [
+     "deg",
+     1,
+     90.0
+    ],
+    "model": "pinhole",
+    "fov": 74.7673567533493,
+    "orient": "uflip",
+    "m_per_unit": 0.003393651302003354,
+    "q_kind_a_b": [
+     "range",
+     "log",
+     0.4947457631944747,
+     19.08081575508625
+    ]
+   }
+  ],
+  "notes": [
+   "sentinel candidates (value, count): [(-1.0, 98)]"
+  ],
+  "stage1_hypotheses_scored": 7776,
+  "stage2_hypotheses_scored": 1872,
+  "sentinel_tests": [
+   {
+    "value": -1.0,
+    "count": 98,
+    "median_rel_err_under_codec": null,
+    "max_valid_range_m": 0.149769472855191,
+    "min_sentinel_range_m": -117071030179517.83,
+    "verdict": "unexplained constant, not range-separable"
+   }
+  ]
+ }
+}

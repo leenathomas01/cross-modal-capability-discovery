@@ -1,5 +1,13 @@
 # Errata and invalidation log
 
+## E004 · 2026-12-20 · run outputs were never committed (root .gitignore)
+
+- **Affected:** commits `b558d55`, `8676922`, `8714416` and `51b6c88`. RESULTS.md, the audit register and the artifact-manifest references all pointed at `experiments/000a-alien-ballroom/runs/dev/...`. RESULTS.md (2026-12-20 update) said the v1 outputs "live in commit `b558d55`".
+- **Issue:** the repository's root `.gitignore` excludes `runs/` and `artifacts/`. No results file, artifact manifest, search log or trace reached GitHub, so those claims couldn't be checked from the repository.
+- **Found:** while committing the evaluator 1.2 regression record (`git check-ignore`).
+- **Correction:** the experiment's own `.gitignore` re-includes its `runs/`. Now committed: the original 2026-12-19 outputs (`runs/dev_2026-12-19_eval-1.0/`, preserved in the session workspace), the 1.1 rerun (`runs/dev/`) and the 1.2 regression record. The wrong sentence in RESULTS.md is kept, with a correction note under it.
+- **Impact:** no numbers change. The first, E001-invalidated run is not recoverable (already recorded).
+
 ## E003 · 2026-12-20 · evaluator v1.1 ran participant artifacts in-process (no runs affected)
 
 - **Affected:** `evaluate_artifact.py` as frozen in 000A-eval-1.1 (commit `8676922`).

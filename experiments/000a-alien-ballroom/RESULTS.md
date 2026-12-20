@@ -2,6 +2,8 @@
 
 > **Update 2026-12-20.** T5 reporting was amended to v1.1 (PROTOCOL.md, Amendment 1) and DEV was rerun. Every T1/T2/T3 number reproduced exactly, since the generator and solvers are deterministic. Only T5 reporting changed. The original 2026-12-19 text is kept below, unedited. The v1 `runs/dev` outputs live in commit `b558d55`.
 >
+> **Correction (E004, 2026-12-20):** the line above saying the v1 `runs/dev` outputs live in commit `b558d55` was wrong. The root `.gitignore` excludes `runs/`, so no run outputs reached GitHub until 2026-12-20. The original 2026-12-19 outputs are now committed in `runs/dev_2026-12-19_eval-1.0/`, and the 1.1 rerun in `runs/dev/`.
+>
 > | arm (mean of 4 conventions) | T5 v1.1 | ambiguity coverage | identifiable accuracy | unnecessary abstention | decided precision | v1 (legacy) |
 > |---|---|---|---|---|---|---|
 > | search_k1/2/4 and oracle | 0.925 | 0.961 | 0.892 | 0.057 | 0.893 | 0.927 |

@@ -2,3 +2,8 @@ secrets/
 __pycache__/
 *.pyc
 .pytest_cache/
+# The repository root ignores runs/ and artifacts/ (local assets). This
+# experiment's run outputs are research records and are committed (E004).
+!runs/
+!runs/**
+!artifacts/

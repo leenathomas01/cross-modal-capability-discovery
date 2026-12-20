@@ -1,0 +1,65 @@
+{
+ "artifact_id": "73db7b705df5e880",
+ "components": {
+  "parse_cad": {
+   "floor_key": "vorn",
+   "pillars_key": "tiska",
+   "height_key": "qel",
+   "decoy_key": "rev",
+   "vertex_enc": "absolute",
+   "pillar_enc": "corner_size"
+  },
+  "decode_pose": {
+   "pos_key": "lum",
+   "yaw_key": "ankh",
+   "unit": "deg",
+   "dir": -1,
+   "zero_deg": 90.0
+  },
+  "units": {
+   "m_per_unit": 2.500000968723919
+  },
+  "ray_model": {
+   "model": "pinhole",
+   "f": 22.850505778602148,
+   "fov_deg": 69.99967561922854
+  },
+  "orient": {
+   "op": "vflip"
+  },
+  "depth_quantity": {
+   "q": "z"
+  },
+  "encode": {
+   "kind": "disparity",
+   "a": 50.0010793633076,
+   "b": 1.9995588468039256
+  },
+  "range_limit": {
+   "value": 9999.0,
+   "max_m": 9.000561294889351,
+   "max_m_interval": [
+    8.995411946410089,
+    9.005710643368616
+   ]
+  }
+ },
+ "operators": {
+  "parse_cad": "alien CAD dict -> polygon, pillars, height in alien units (schema keys + vertex/pillar codecs)",
+  "decode_pose": "alien pose dict -> position (alien units) and yaw in the alien frame",
+  "units": "metric quantities (mount height, max range) <-> alien length units",
+  "ray_model": "pixel grid -> camera-frame ray angles (projection model + focal length)",
+  "orient": "canonical image orientation <-> alien image orientation",
+  "raycast": "geometry + pose + rays -> range, surface id (exact geometry substrate)",
+  "depth_quantity": "range -> reported quantity (range or optical-axis depth)",
+  "encode": "metres -> alien sensor values (codec kind, gain, offset)",
+  "range_limit": "rays beyond the sensor's maximum range -> sentinel value"
+ },
+ "fit": {
+  "mean_rel_err": 0.8725442194302275,
+  "source_artifact_index": 0
+ },
+ "assumptions": [
+  "the new convention equals one discovered convention"
+ ]
+}
