@@ -1,5 +1,19 @@
 # Errata and invalidation log
 
+## E003 · 2026-12-20 · evaluator v1.1 ran participant artifacts in-process (no runs affected)
+
+- **Affected:** `evaluate_artifact.py` as frozen in 000A-eval-1.1 (commit `8676922`).
+- **Issue:** the artifact was imported into the evaluator's own process, with the repository on its path. An adversarial test artifact read a canary placed where the final seed lives, the packet key and the reference solver. It imported the generator, read the evaluator's environment, and found `true_obs` / `true_sid` by walking the call stack during scoring.
+- **Found:** verifying scoring isolation on request, before any participant session.
+- **Correction:** evaluator 000A-eval-1.2 scores artifacts in a namespace sandbox. The same attacks are all blocked (`experiments/000a-alien-ballroom/SECURITY.md`, `security/verification_report.json`). Final evaluation refuses to run without the sandbox.
+- **Impact:** none on recorded results. Only organizer-made artifacts had ever been evaluated.
+
+## E002-R · 2026-12-20 · resolution of E002
+
+- **Decision (Zee):** option F-a, implemented as evaluator 000A-eval-1.2 (`alienballroom/final_split.py`). Combination artifacts are scored on final-seed rooms under their own exact DEV convention. Option F-b is preserved as proposed experiment 000B.
+- **Checks:** convention dicts are identical (test); discovery-group final queries are unchanged from v1.1 (test); all 34 packets reproduce byte-identically (`freeze.py`).
+- E002 below is kept as originally written.
+
 ## E002 · 2026-12-20 · design issue in final-split handling of combination packets (no runs affected)
 
 - **Affected:** `world.build_split("final")` together with `evaluate_artifact.py --split final` for combination packets (6 of 34). The 28 discovery-convention packets are unaffected.

@@ -95,3 +95,34 @@ def test_t5_blanket_answers_score_zero():
     for lab in ("unknown", "free"):
         rows = HH.eval_t5(HH.ConstantT5(lab), q["t5"], conv)
         assert all(r["t5"]["primary"] == 0.0 for r in rows)
+
+
+# ---- evaluator 000A-eval-1.2 -------------------------------------------------
+TEST_ONLY_SEED = 123  # throwaway value to exercise code paths; never the final seed
+
+
+def test_final_split_fa_keeps_exact_dev_combination_conventions():
+    from alienballroom.final_split import build_final
+    fin = build_final(TEST_ONLY_SEED)
+    assert fin["conventions"]["combo"] == SPLIT["conventions"]["combo"]  # exact variants and parameters
+    assert fin["conventions"]["discovery"] == SPLIT["conventions"]["discovery"]
+    old = W.build_split("final", TEST_ONLY_SEED)  # v1.1 path: discovery queries must be unchanged
+    for a, b in zip(fin["room_queries"], old["room_queries"]):
+        assert all(np.allclose(x["scene"]["floor"], y["scene"]["floor"]) for x, y in zip(a["t1"], b["t1"]))
+    dev_floors = [np.asarray(it["scene"]["floor"]) for q in SPLIT["combo"] for it in q["t1"]]
+    for q in fin["combo"]:
+        for it in q["t1"]:
+            f = np.asarray(it["scene"]["floor"])
+            assert not any(f.shape == d.shape and np.allclose(f, d) for d in dev_floors)
+
+
+def test_sandbox_blocks_secret_label_and_reference_access():
+    from alienballroom.sandbox import unshare_available
+    import subprocess
+    if not unshare_available():
+        import pytest
+        pytest.skip("namespace sandbox unavailable on this host")
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(here, "security", "verify_sandbox.py")],
+                       capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0, r.stdout[-2000:]

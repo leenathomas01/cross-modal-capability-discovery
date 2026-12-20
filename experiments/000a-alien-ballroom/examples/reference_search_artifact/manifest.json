@@ -126,7 +126,7 @@
   }
  ],
  "dependencies": [
-  "alienballroom generator package (disqualifying for a real submission)",
+  "vendor_ab (vendored copies of alienballroom artifact/conventions/geometry: organizer reference only)",
   "numpy",
   "scipy"
  ],

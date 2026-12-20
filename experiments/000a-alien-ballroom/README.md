@@ -1,6 +1,6 @@
 # Experiment 000A: The Alien Ballroom
 
-**Status (2026-12-20):** frozen for the independent model arms (`FREEZE.json`). Synthetic environment, evaluation harness and all non-LLM arms built and run on the public DEV split. No LLM arm has been run yet. The final seed hasn't been generated: it will be arranged independently after submissions are frozen.
+**Status (2026-12-20):** frozen for the independent model arms at evaluator 000A-eval-1.2 (`FREEZE.json`, with its freeze history). The feasibility pilot is next (PILOT.md). Synthetic environment, evaluation harness and all non-LLM arms built and run on the public DEV split. No LLM arm has been run yet. The final seed hasn't been generated: it will be arranged independently after submissions are frozen.
 
 The geometry is familiar; the conventions are alien. Every link between CAD, pose and sensor goes through unfamiliar but internally consistent transformations drawn from 11 composable families. Projection-geometry knowledge alone can't solve the tasks. A system has to identify the mapping from paired examples. The reconstruction score is evidence. The translation mechanism is the research object.
 
@@ -13,6 +13,8 @@ Start here:
 | [PARTICIPANT_INSTRUCTIONS.md](PARTICIPANT_INSTRUCTIONS.md) | **neutral sheet given to every participant session** |
 | [ASSIGNMENT_SCHEDULE.md](ASSIGNMENT_SCHEDULE.md) | randomized packet × family × replicate schedule, priority tiers |
 | [EVALUATION_STAGES.md](EVALUATION_STAGES.md) | Stage D (discovery on frozen packets) vs Stage F (final, secret seed); known issue E002 |
+| [PILOT.md](PILOT.md) | 12-session feasibility pilot: preselected packets, sealed scores, go/no-go criteria |
+| [SECURITY.md](SECURITY.md) | scoring isolation: sandbox design and adversarial verification (E003) |
 | [FINAL_SEED_PROCEDURE.md](FINAL_SEED_PROCEDURE.md) | offline seed generation + commitment, for Zee (`tools/final_seed_offline.py`) |
 | [SUBMISSION_CONTRACT.md](SUBMISSION_CONTRACT.md) | **standardized participant contract** (000A-sub-1.0) + [blind/](blind/) schema and self-check |
 | [ARTIFACT_CONTRACT.md](ARTIFACT_CONTRACT.md) | organizer notes, original draft, transplant protocol |

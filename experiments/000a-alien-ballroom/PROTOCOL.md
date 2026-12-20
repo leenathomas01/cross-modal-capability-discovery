@@ -1,6 +1,6 @@
 # Protocol: Experiment 000A, The Alien Ballroom
 
-**Status:** harness built and non-LLM arms run on DEV (2026-12-19). Frozen for the independent model arms on 2026-12-20 (`FREEZE.json`: generator 000A-gen-1.0, evaluator 000A-eval-1.1, submission contract 000A-sub-1.0). No LLM arm has been run yet. The final seed hasn't been generated: it will be arranged independently after submissions are frozen.
+**Status:** harness built and non-LLM arms run on DEV (2026-12-19). Frozen for the independent model arms on 2026-12-20, first with evaluator 000A-eval-1.1, then re-frozen at **000A-eval-1.2**: F-a final split (E002) and sandboxed scoring (E003). Generator 000A-gen-1.0 and submission contract 000A-sub-1.0 are unchanged, and the packets are byte-identical. `FREEZE.json` keeps the full freeze history. No LLM arm has been run yet. The final seed hasn't been generated: it will be arranged independently after submissions are frozen.
 
 ## Question
 
@@ -37,6 +37,12 @@ Generalisation axes are reported separately, never pooled:
 | primary (v1.1) | harmonic mean(ambiguity_coverage, identifiable_accuracy) |
 
 Blanket `unknown` and blanket `free` both score exactly 0. Both are run as standing controls (`always_unknown_T5`, `always_free_T5`). The v1 number stays in every report as `legacy_v1_primary`, so the amendment is auditable. The amendment was made after seeing DEV results from the non-LLM arms only. No LLM-arm data existed.
+
+## Amendment 2 (2026-12-20, before any participant session): evaluator 1.2
+
+1. **Final split, option F-a** (resolves E002). Combination artifacts are scored on unseen final-seed rooms under their own exact DEV combination convention. Option F-b moves to experiment 000B.
+2. **Sandboxed scoring** (resolves E003). Artifacts run out of process, in Linux user/mount/PID/network namespaces that hide the repository, the secrets and the key. Final evaluation refuses to run without the sandbox. Verified by `security/verify_sandbox.py` (SECURITY.md).
+3. **`--seal`** for the feasibility pilot: scores are written to a file but not displayed (PILOT.md).
 
 ## T3 oracle limitation (documented, deliberately not fixed)
 

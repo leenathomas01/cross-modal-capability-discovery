@@ -1,26 +1,61 @@
 {
  "generator_version": "000A-gen-1.0",
- "eval_version": "000A-eval-1.1",
+ "eval_version": "000A-eval-1.2",
  "submission_version": "000A-sub-1.0",
+ "frozen_on": "2026-12-20",
+ "note": "E002 F-a final split; E003 sandboxed scoring; --seal for pilot; participant instructions frozen. Packets, generator and submission contract unchanged.",
  "discovery_seed": 20261219,
  "dev_query_seed": 20261220,
- "final_seed": "not generated (arranged independently after submissions freeze)",
+ "final_seed": "not generated (arranged independently; FINAL_SEED_PROCEDURE.md)",
+ "packets_reproduced_byte_identical": 34,
+ "bundle_manifest_sha256": "065c0e9cf12740be43ae4cd695682051d79d961328613000bb4fcb94b873d3b9",
+ "n_packets": 34,
  "frozen_files_sha256": {
   "alienballroom/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "alienballroom/artifact.py": "97fa69b38577a439a209cad5beeaa90259b3bc710f66cafa87a9de39f18a13ca",
   "alienballroom/conventions.py": "7fa2bc7d2657927e960e151218709bf244c515844bfbfaec5d2673ab46de38ff",
+  "alienballroom/final_split.py": "0d8773acd0cba7f1b2a6d50432a035936f95b53fdd6057954a80cf635344c67c",
   "alienballroom/geometry.py": "ee9e6a32084f2dfcec93fe9f2de16380a96d3f04296f5fc0660687fed84e43c6",
   "alienballroom/harness.py": "461231f74a30b3dbe7ab8b1587f6fb203e617e233190a279ffb5a0f531eb9ea9",
+  "alienballroom/sandbox.py": "73d23fb2866f1901e4b58104a43b64b8b21a4229b3a8e77f6a4b688eedbcd9ad",
   "alienballroom/scoring.py": "d8b1a2d1c5285f32babaab709c6bee97ec960e33399de742bc5cfd9fbe1f98e9",
   "alienballroom/search.py": "02c02f26d1e93f8c8d51b824c3c083b9162977d4444803db7d67b7629c576c84",
   "alienballroom/world.py": "091ef89024be6354827404a4dcafa064dcc3eb5a746407276b683ffe857ca7b7",
-  "evaluate_artifact.py": "0f06cec6899c768aa465d633f84b4a330f8421cc74792145db632c4f68274daa",
+  "evaluate_artifact.py": "72671c663311fcc88056fca9e0c41fced147cafb687c0da9324a90e1bcc6d76d",
   "export_packet.py": "5b8a8b5e02e335d96d493da3d6c0a97cace25c4296ca577871aa913a89ab89b5",
   "export_blind_bundle.py": "35d44b189a70fa1f5a844b2b12a004261bd47b79a804a4e20fd8ddca1223cdb9",
+  "freeze.py": "5454be68e8595c61d4c0982ee18f85fe0288f1d2afe1da677d6472cfddec9ac5",
   "SUBMISSION_CONTRACT.md": "cb0131d036e8ed30bff08c57603e74ad98d5a0e85ba99fc5bf82594d1a452bc9",
+  "PARTICIPANT_INSTRUCTIONS.md": "82ed01a087eadc8fc23c951f0ae18bc9ec4482663c19048997a9413b05bef171",
   "blind/check_submission.py": "a583f7379ee385a7e0831dcc88f76c6304691ec391be8023dfbd923d26f48832",
   "blind/manifest.schema.json": "4412eccadc94bbf64ce407110617a43ca1a8e776082e76219ad693c5fa947a09"
  },
- "bundle_manifest_sha256": "065c0e9cf12740be43ae4cd695682051d79d961328613000bb4fcb94b873d3b9",
- "n_packets": 34
+ "history": [
+  {
+   "generator_version": "000A-gen-1.0",
+   "eval_version": "000A-eval-1.1",
+   "submission_version": "000A-sub-1.0",
+   "discovery_seed": 20261219,
+   "dev_query_seed": 20261220,
+   "final_seed": "not generated (arranged independently after submissions freeze)",
+   "frozen_files_sha256": {
+    "alienballroom/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "alienballroom/artifact.py": "97fa69b38577a439a209cad5beeaa90259b3bc710f66cafa87a9de39f18a13ca",
+    "alienballroom/conventions.py": "7fa2bc7d2657927e960e151218709bf244c515844bfbfaec5d2673ab46de38ff",
+    "alienballroom/geometry.py": "ee9e6a32084f2dfcec93fe9f2de16380a96d3f04296f5fc0660687fed84e43c6",
+    "alienballroom/harness.py": "461231f74a30b3dbe7ab8b1587f6fb203e617e233190a279ffb5a0f531eb9ea9",
+    "alienballroom/scoring.py": "d8b1a2d1c5285f32babaab709c6bee97ec960e33399de742bc5cfd9fbe1f98e9",
+    "alienballroom/search.py": "02c02f26d1e93f8c8d51b824c3c083b9162977d4444803db7d67b7629c576c84",
+    "alienballroom/world.py": "091ef89024be6354827404a4dcafa064dcc3eb5a746407276b683ffe857ca7b7",
+    "evaluate_artifact.py": "0f06cec6899c768aa465d633f84b4a330f8421cc74792145db632c4f68274daa",
+    "export_packet.py": "5b8a8b5e02e335d96d493da3d6c0a97cace25c4296ca577871aa913a89ab89b5",
+    "export_blind_bundle.py": "35d44b189a70fa1f5a844b2b12a004261bd47b79a804a4e20fd8ddca1223cdb9",
+    "SUBMISSION_CONTRACT.md": "cb0131d036e8ed30bff08c57603e74ad98d5a0e85ba99fc5bf82594d1a452bc9",
+    "blind/check_submission.py": "a583f7379ee385a7e0831dcc88f76c6304691ec391be8023dfbd923d26f48832",
+    "blind/manifest.schema.json": "4412eccadc94bbf64ce407110617a43ca1a8e776082e76219ad693c5fa947a09"
+   },
+   "bundle_manifest_sha256": "065c0e9cf12740be43ae4cd695682051d79d961328613000bb4fcb94b873d3b9",
+   "n_packets": 34
+  }
+ ]
 }

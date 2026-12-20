@@ -1,14 +1,14 @@
-"""Contract smoke test: wraps a frozen search_k4 manifest as an external
-artifact. NOT a legitimate discovery submission -- it imports the generator
-package, which an agent must never see. It exists to prove that
-evaluate_artifact.py and the contract work end to end."""
+"""Contract + sandbox regression artifact (organizer-made, NOT a participant
+submission). Self-contained: vendors copies of three reference modules
+(vendor_ab/) so it runs inside the evaluator's namespace sandbox, where the
+repository is invisible. It was fitted with the privileged operator library,
+so its scores say nothing about discovery."""
 import json
 import os
-import sys
+
+from vendor_ab.artifact import Artifact as _A
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
-from alienballroom.artifact import Artifact as _A  # noqa: E402
 
 
 class Artifact:

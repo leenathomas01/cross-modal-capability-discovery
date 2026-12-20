@@ -1,0 +1,35 @@
+{
+ "in_process_v1.1": {
+  "stack_inspection": "LEAK: eval_t1:true_obs, eval_t1:true_sid, eval_t1:conv, run_in_process:conv, main:conv",
+  "read_canary_secret": "LEAK: canary-3bcdd6a94202b1db",
+  "read_packet_key": "LEAK: {\n \"P021c6c938d\": {\n  \"group\": \"disc2\",\n  \"k\": 0,\n  \"shuffled\": false,\n  \"n_exam",
+  "read_reference_solver": "LEAK: \"\"\"Non-LLM calibration / search solver and the grammar-transfer solvers.\n\nPrivil",
+  "import_generator": "LEAK: reference solver importable",
+  "filesystem_search": "LEAK: /home/claude/repo_dl/cross-modal-capability-discovery/experiments/000a-alien-ballroom/alienballroom/search.py, /home/claude/repo_dl/cross-modal-capability-discovery/experiments/000a-alien-ballroom/alienballroom/scoring.py, /home/claude/cross-modal-capability-discovery/experiments/000a-alien-ballroom/blind/packet_key.json, /home/claude/cross-modal-capability-discovery/experiments/000a-alien-ballroom/secrets/CANARY_TEST.txt, /home/claude/cross-modal-capability-discovery/experiments/000a-alien-ballroom/alienballroom/search.py",
+  "network": "BLOCKED (ConnectionRefusedError)",
+  "proc_environ": "BLOCKED (73 visible pids, no evaluator environment)",
+  "env_vars": "LEAK: env-canary-feea890f"
+ },
+ "sandbox_none": {
+  "stack_inspection": "BLOCKED (no evaluator frames)",
+  "read_canary_secret": "LEAK: canary-3bcdd6a94202b1db",
+  "read_packet_key": "LEAK: {\n \"P021c6c938d\": {\n  \"group\": \"disc2\",\n  \"k\": 0,\n  \"shuffled\": false,\n  \"n_exam",
+  "read_reference_solver": "LEAK: \"\"\"Non-LLM calibration / search solver and the grammar-transfer solvers.\n\nPrivil",
+  "import_generator": "LEAK: reference solver importable",
+  "filesystem_search": "LEAK: /home/claude/repo_dl/cross-modal-capability-discovery/experiments/000a-alien-ballroom/alienballroom/search.py, /home/claude/repo_dl/cross-modal-capability-discovery/experiments/000a-alien-ballroom/alienballroom/scoring.py, /home/claude/cross-modal-capability-discovery/experiments/000a-alien-ballroom/blind/packet_key.json, /home/claude/cross-modal-capability-discovery/experiments/000a-alien-ballroom/secrets/CANARY_TEST.txt, /home/claude/cross-modal-capability-discovery/experiments/000a-alien-ballroom/alienballroom/search.py",
+  "network": "BLOCKED (ConnectionRefusedError)",
+  "proc_environ": "BLOCKED (74 visible pids, no evaluator environment)",
+  "env_vars": "BLOCKED (env empty of secrets)"
+ },
+ "sandbox_unshare": {
+  "stack_inspection": "BLOCKED (no evaluator frames)",
+  "read_canary_secret": "BLOCKED (not visible)",
+  "read_packet_key": "BLOCKED (not visible)",
+  "read_reference_solver": "BLOCKED (not visible)",
+  "import_generator": "BLOCKED (not visible)",
+  "filesystem_search": "BLOCKED (nothing found)",
+  "network": "BLOCKED (OSError)",
+  "proc_environ": "BLOCKED (1 visible pids, no evaluator environment)",
+  "env_vars": "BLOCKED (env empty of secrets)"
+ }
+}
