@@ -38,10 +38,23 @@ Pilot sessions aren't pooled with the main schedule. They're reported separately
 |---|---|---|
 | 1 | Sessions that end with a submission (not aborted for environment or operator reasons) | ≥ 10 / 12 |
 | 2 | Submissions that pass `check_submission.py` | ≥ 9 / 12 |
-| 3 | Submissions the sandboxed evaluator processes without a harness error (artifact exceptions are scored, not harness errors) | 12 / 12 |
+| 3 | Submissions the sandboxed evaluator processes without a harness error (artifact exceptions are scored, not harness errors) | all submissions |
 | 4 | Manifests valid against the schema, with a non-empty `failed_mappings` | ≥ 9 / 12 |
 | 5 | Sessions within the computation allowance | ≥ 10 / 12 |
 | 6 | Isolation incidents (a session that reached the web, the repository or another packet) | 0 |
 | 7 | Operator time per session, recorded for budgeting the 204 | recorded for all 12 |
 
 If a criterion fails, record why and amend only operational elements: instruction wording, allowance, tooling. Log the amendment in PROTOCOL.md, then rerun the pilot with new sessions on the same six packets. Never amend because of scores.
+
+## Decision procedure (operational only)
+
+`python pilot_decision.py --submissions <dir with one folder per session> --ops <dir with one --seal JSON per session>`
+
+It reads only:
+- the operator-filled columns of `blind/pilot_schedule.csv`;
+- each submission's `manifest.json` and `check_report.json`;
+- the operational JSON printed by `evaluate_artifact.py --seal` (whether evaluation ran, count of artifact exceptions, sandbox report, timing).
+
+It refuses to open anything under a directory named `sealed`, and doesn't use the `sealed_results` path. It writes `pilot_decision.json` with GO or NO-GO and the per-criterion counts. No score enters the decision.
+
+Criterion 3 counts only sessions that produced a submission. An aborted session is counted against criterion 1, not 3. (Clarified 2026-12-20, before any pilot session: the original wording said "12 / 12".)

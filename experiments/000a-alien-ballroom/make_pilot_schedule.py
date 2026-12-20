@@ -39,7 +39,9 @@ def main():
         rng.shuffle(order)
         for f in order:
             rows.append({"session": f"PILOT{len(rows) + 1:02d}", "family": f, "packet_id": queues[f][i],
-                         "status": "pending", "submission_sha256": "", "operator_minutes": "", "notes": ""})
+                         "status": "pending", "submission_sha256": "", "check_passed": "",
+                         "session_wall_minutes": "", "tool_calls": "", "isolation_incident": "",
+                         "operator_minutes": "", "notes": ""})
     out = os.path.join(HERE, "blind", "pilot_schedule.csv")
     with open(out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))

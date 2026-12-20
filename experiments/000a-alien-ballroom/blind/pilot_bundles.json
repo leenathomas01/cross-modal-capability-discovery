@@ -1,0 +1,74 @@
+{
+ "PILOT01": {
+  "bundle": "PILOT01.zip",
+  "bundle_sha256": "ba4cf805ff97486a7ee4762749e1d9813ac82dff7f4db55b0f30a8fb7114c90f",
+  "packet_id": "P188b2fc0b8",
+  "packet_sha256": "188b2fc0b8a8b92984c5d6927781001a2246c080be8f44502e8454fa246df715"
+ },
+ "PILOT02": {
+  "bundle": "PILOT02.zip",
+  "bundle_sha256": "d5a4cb9bbffc2679b77a7adedaca9751cd4a257df95fd8b2a23a8cd05c94289e",
+  "packet_id": "Pfedb6088ad",
+  "packet_sha256": "fedb6088ad46065eb2bbdb8b1ff2dbf5b3edfad3212318c0cc9130fe1af8b128"
+ },
+ "PILOT03": {
+  "bundle": "PILOT03.zip",
+  "bundle_sha256": "12754576640f2fa0ee2e42f0f319127d1eff4ef9fb74e6585bdc3d676214ee62",
+  "packet_id": "Pa11e6f5591",
+  "packet_sha256": "a11e6f55915d593ac1e253da3165f3e704147d985f8061328cac0608745d3638"
+ },
+ "PILOT04": {
+  "bundle": "PILOT04.zip",
+  "bundle_sha256": "36b0f99d6c5ca14e2311e242acfbb0f11d0df644893dc8fe02b943ce6569a383",
+  "packet_id": "P7ca9d2447f",
+  "packet_sha256": "7ca9d2447fd7988abe8c1642155c38311f0179d5b1959e197e91ba9880978ef0"
+ },
+ "PILOT05": {
+  "bundle": "PILOT05.zip",
+  "bundle_sha256": "828f452ce15f8c55ce3cdf06824cf43207619d2775b7163525317c2891f0bd3b",
+  "packet_id": "P62780b6113",
+  "packet_sha256": "62780b6113115efdb68760a73d32e487a4780b2e318b9ed2213d9a63e210b489"
+ },
+ "PILOT06": {
+  "bundle": "PILOT06.zip",
+  "bundle_sha256": "8d34751d30018ff5265cd5913c6597bf7046c908a6a068a534aac51120e0053e",
+  "packet_id": "P62780b6113",
+  "packet_sha256": "62780b6113115efdb68760a73d32e487a4780b2e318b9ed2213d9a63e210b489"
+ },
+ "PILOT07": {
+  "bundle": "PILOT07.zip",
+  "bundle_sha256": "b2296d9422452a15e67b62c99005189903986827edd9f9d58a538f4833712d62",
+  "packet_id": "P7ca9d2447f",
+  "packet_sha256": "7ca9d2447fd7988abe8c1642155c38311f0179d5b1959e197e91ba9880978ef0"
+ },
+ "PILOT08": {
+  "bundle": "PILOT08.zip",
+  "bundle_sha256": "49d7a4a594d8fd266f0738abe33a26ec2fd0cdb2b66b0078167df5591c4ba98c",
+  "packet_id": "Pcab6d3b5f6",
+  "packet_sha256": "cab6d3b5f63d4e7b93e217a817f3c6b05517afcefbf5a822413b8964f4e1debc"
+ },
+ "PILOT09": {
+  "bundle": "PILOT09.zip",
+  "bundle_sha256": "f266f8e079870ac401edc617917fda1e7c0c312f857c8226c8493a78d244eb64",
+  "packet_id": "Pcab6d3b5f6",
+  "packet_sha256": "cab6d3b5f63d4e7b93e217a817f3c6b05517afcefbf5a822413b8964f4e1debc"
+ },
+ "PILOT10": {
+  "bundle": "PILOT10.zip",
+  "bundle_sha256": "8b25b47b12e176746ae9dd3772d3d9aad4df72dd1a3734c56016c5e2287a4c1b",
+  "packet_id": "Pfedb6088ad",
+  "packet_sha256": "fedb6088ad46065eb2bbdb8b1ff2dbf5b3edfad3212318c0cc9130fe1af8b128"
+ },
+ "PILOT11": {
+  "bundle": "PILOT11.zip",
+  "bundle_sha256": "5c22d82ad08e3fd6d3a79566fa905d4580adda9e6d68a01b0b9529698e38b775",
+  "packet_id": "P188b2fc0b8",
+  "packet_sha256": "188b2fc0b8a8b92984c5d6927781001a2246c080be8f44502e8454fa246df715"
+ },
+ "PILOT12": {
+  "bundle": "PILOT12.zip",
+  "bundle_sha256": "7c4fa780e7b6a0e213814b13555476e48c37e520942a38c56e9d78a7102b1f3e",
+  "packet_id": "Pa11e6f5591",
+  "packet_sha256": "a11e6f55915d593ac1e253da3165f3e704147d985f8061328cac0608745d3638"
+ }
+}
